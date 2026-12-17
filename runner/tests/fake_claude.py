@@ -19,7 +19,7 @@ with Path(os.environ["FAKE_CALLS"]).open("a") as calls:
     calls.write(json.dumps({"argv": sys.argv[1:], "cwd": os.getcwd(),
                            "environment": {key: os.environ.get(key) for key in (
                                "AWS_ACCESS_KEY_ID", "AWS_SECRET_ACCESS_KEY", "AWS_SESSION_TOKEN", "AWS_PROFILE",
-                               "ANTHROPIC_API_KEY", "CLAUDE_CODE_OAUTH_TOKEN", "ANTHROPIC_MODEL", "GIT_CONFIG_COUNT")}}) + "\n")
+                               "ANTHROPIC_API_KEY", "CLAUDE_CODE_OAUTH_TOKEN", "ANTHROPIC_MODEL", "ANTHROPIC_DEFAULT_HAIKU_MODEL", "GIT_CONFIG_COUNT")}}) + "\n")
 emit({"type": "system", "subtype": "init", "model": "resolved-test-model"})
 emit({"type": "stream_event", "event": {"type": "content_block_delta", "delta": {"type": "text_delta", "text": "I am inspecting the supplied issue."}}})
 emit({"type": "stream_event", "event": {"type": "content_block_stop"}})

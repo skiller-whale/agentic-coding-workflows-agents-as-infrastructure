@@ -363,6 +363,18 @@ def test_each_job_uses_its_snapshotted_model_over_environment_defaults(exercise,
         assert worker.read_json(job / "status.json")["requested_model"] == model
 
 
+def test_background_haiku_model_defaults_to_haiku_5_5_unless_configured(exercise, monkeypatch):
+    monkeypatch.delenv("ANTHROPIC_DEFAULT_HAIKU_MODEL", raising=False)
+    exercise.publish(identifier="a" * 32)
+    worker.Worker(exercise.config).run(once=True)
+    monkeypatch.setenv("ANTHROPIC_DEFAULT_HAIKU_MODEL", "configured-haiku-model")
+    exercise.publish(identifier="b" * 32)
+    worker.Worker(exercise.config).run(once=True)
+    calls = [json.loads(line) for line in exercise.calls.read_text().splitlines()]
+    assert [call["environment"]["ANTHROPIC_DEFAULT_HAIKU_MODEL"] for call in calls] == [
+        "eu.anthropic.claude-haiku-5-5", "configured-haiku-model"]
+
+
 def test_each_job_uses_its_limits_without_changing_runner_defaults(exercise, monkeypatch):
     monkeypatch.setenv("FAKE_MODE", "empty_summary")
     exercise.config.max_turns = 7

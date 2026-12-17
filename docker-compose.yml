@@ -57,6 +57,7 @@ services:
       ANTHROPIC_BEDROCK_BASE_URL: "https://bedrock-runtime.aws-proxy.skillerwhale.com"
       AWS_REGION: "eu-west-1"
       AWS_SECRET_ACCESS_KEY: "unused"
+      ANTHROPIC_DEFAULT_HAIKU_MODEL: "eu.anthropic.claude-haiku-5-5"
     volumes:
       # Git worktrees refer to these absolute paths in both containers.
       - type: bind

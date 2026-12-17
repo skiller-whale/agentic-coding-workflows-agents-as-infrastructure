@@ -22,6 +22,7 @@ from issue_tools import MCP_TOOLS
 
 
 CLAUDE_VERSION = "2.1.293"
+DEFAULT_HAIKU_MODEL = "eu.anthropic.claude-haiku-5-5"
 RUN_ID = re.compile(r"[0-9a-f]{32}\Z")
 TOOL_GROUPS = {
     "Read": ("Read", "Glob", "Grep"),
@@ -289,6 +290,8 @@ class Worker:
         env.update(AWS_ACCESS_KEY_ID=attendance, AWS_SECRET_ACCESS_KEY="unused", AWS_CONFIG_FILE="/dev/null",
                    AWS_SHARED_CREDENTIALS_FILE="/dev/null", AWS_EC2_METADATA_DISABLED="true", CLAUDE_CODE_USE_BEDROCK="1",
                    ANTHROPIC_MODEL=model, DISABLE_AUTOUPDATER="1")
+        # Claude Code's background calls use a separate Haiku model, which otherwise defaults to Claude 3.5 Haiku.
+        env.setdefault("ANTHROPIC_DEFAULT_HAIKU_MODEL", DEFAULT_HAIKU_MODEL)
         # Claude's Bash tools need the same explicit Git trust as the runner.
         count = int(env.get("GIT_CONFIG_COUNT", "0"))
         for path in (self.config.repo, cwd):

@@ -30,7 +30,7 @@ ENV PATH="/root/.local/bin:${PATH}" \
 
 # The native installer supports an exact release and needs no Node runtime.
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends curl ca-certificates \
+    && apt-get install -y --no-install-recommends curl ca-certificates procps \
     && curl --fail --silent --show-error --location --max-time 60 https://claude.ai/install.sh -o /tmp/install-claude.sh \
     && bash /tmp/install-claude.sh 2.1.293 \
     && test "$(claude --version)" = "2.1.293 (Claude Code)" \
